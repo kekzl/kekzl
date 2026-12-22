@@ -6,21 +6,22 @@ I build AI tools and many more.
 
 [![imp](https://img.shields.io/badge/kekzl/imp-181717?style=flat&logo=github&logoColor=white)](https://github.com/kekzl/imp)
 [![Stars](https://img.shields.io/github/stars/kekzl/imp?style=flat&color=yellow)](https://github.com/kekzl/imp/stargazers)
-![CUDA](https://img.shields.io/badge/CUDA-13.4-76b900?style=flat&logo=nvidia)
+![CUDA](https://img.shields.io/badge/CUDA-13.5-76b900?style=flat&logo=nvidia)
 ![C++23](https://img.shields.io/badge/C%2B%2B-23-00599C?style=flat&logo=cplusplus)
 ![License](https://img.shields.io/github/license/kekzl/imp?style=flat&color=blue)
 
-A **from-scratch C++/CUDA LLM server for one GPU generation**: the RTX 5090 / RTX PRO 6000 (`sm_120a`), with native FP4 math. No wrapper around llama.cpp or vLLM. One `docker run`, OpenAI and Anthropic API, tool calling, JSON output, thinking models, built-in chat. ~346k lines, every one written by [Claude Code](https://claude.ai/claude-code).
+A **from-scratch C++/CUDA LLM server for one GPU generation**: NVIDIA Blackwell, RTX 5050 to 5090 and RTX PRO 2000 to 6000, with native FP4 math. No wrapper around llama.cpp or vLLM. One `docker run`, OpenAI and Anthropic API, tool calling, JSON output, thinking models, built-in chat. ~455k lines of C++/CUDA, every one written by [Claude Code](https://claude.ai/claude-code).
 
-**Qwen3.8-27B on one RTX 5090**, each engine on its defaults:
+**On one RTX 5090**, same model file on both engines, tokens/s:
 
-| | **imp** | vLLM 0.31.0 | llama.cpp |
+| | **imp** | vLLM | |
 | --- | ---: | ---: | ---: |
-| one user | **91.0-93.7 tok/s** | 68.9-70.0 tok/s | 61.8-63.0 tok/s |
-| 32 users at once (total) | **1963.5-1977.0 tok/s** | 1354.8-1449.4 tok/s | 162.0-166.8 tok/s |
+| Qwen4-35B-A3B, reading a 3789-token prompt | **27602** | 23405 | 1.18x |
+| Qwen4-35B-A3B, one user | **248** | 174 | 1.43x |
+| Qwen3.8-27B, one user | **96.4** | 70.7 | 1.36x |
+| Qwen3.8-27B, 32 users at once (total) | **1974.8** | 1380.1 | 1.43x |
 
-- 🚀 **Qwen3.8-Flash-Next:** 123.6 GiB checkpoint on a 32 GB card, experts in host RAM, **87.89-98.57 tok/s**
-- 🎯 **Same GGUF as llama.cpp:** **72.7-73.4** vs 60.5-61.0 tok/s for one user, **240.0-244.4** vs 154.5-155.1 for 32 users
+- 🚀 **Bigger than the card:** Qwen3.8-Flash-Next, a 123.6 GiB checkpoint, on a 32 GB card at **91.8 tok/s**, experts in host RAM
 
 Every number measured, dated and commit-anchored: **[github.com/kekzl/imp](https://github.com/kekzl/imp)**
 
@@ -28,6 +29,7 @@ Every number measured, dated and commit-anchored: **[github.com/kekzl/imp](https
 
 **GPU & AI**
 
+- **[malkin](https://github.com/kekzl/malkin)**: LLM server for CPUs, AVX-512 and Arm Neoverse only. On a Ryzen 9800X3D it reads prompts 1.44x to 4.34x as fast as llama.cpp, same GGUF.
 - **[apa](https://github.com/kekzl/apa)**: adaptive-precision attention prefill for `sm_120a`: FP4 pass plus exact FP16 hot tiles.
 - **[cplusplus-cuda-graph](https://github.com/kekzl/cplusplus-cuda-graph)**: recovers CUDA launch and destructor edges for CodeGraph. On imp: kernel launch coverage 74.2% → 99.3%.
 - **[axo](https://github.com/kekzl/axo)**: continually learning spiking neural network in C++23/CUDA, local plasticity (STDP, R-STDP) instead of backprop.
@@ -36,6 +38,7 @@ Every number measured, dated and commit-anchored: **[github.com/kekzl/imp](https
 
 **Infrastructure & tools**
 
+- **[proxmox-tools](https://github.com/kekzl/proxmox-tools)**: cluster-wide Proxmox VE CLI tools: snapshots, orphaned disks, backup, node and VM audits, best practice lint. One file each, stdlib Python.
 - **[entra-id-secrets-notification](https://github.com/kekzl/entra-id-secrets-notification)**: alerts on expiring Entra ID secrets and certificates via Teams, Slack, Email or Webhook.
 - **[mailcow-ai-filter](https://github.com/kekzl/mailcow-ai-filter)**: AI email sorting for MailCow, generates Sieve filters with Claude or local LLMs.
 - **[MeetingRoomUsageAnalyzer](https://github.com/kekzl/MeetingRoomUsageAnalyzer)**: meeting room usage via Microsoft Graph, React + FastAPI dashboard.

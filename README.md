@@ -25,6 +25,10 @@ A **from-scratch C++/CUDA LLM server for one GPU generation**: NVIDIA Blackwell,
 
 Every number measured, dated and commit-anchored: **[github.com/kekzl/imp](https://github.com/kekzl/imp)**
 
+## AI training for companies
+
+**[AImeric](https://aimeric.de/?utm_source=github)**: online training on AI literacy, cyber security and data protection for small and medium-sized companies, in German. 29 lessons on how AI works and where it fails are [free to read](https://aimeric.de/wissen/?utm_source=github).
+
 ## Other things I build
 
 **GPU & AI**
